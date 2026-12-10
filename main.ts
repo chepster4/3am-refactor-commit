@@ -14,7 +14,9 @@ const OUTPUT_PATH = "/output/entry.txt";
 
 // Create /output if needed (0755 so the grader, running as another user,
 // can read through it), then write the entry and set 0644 on the file.
+// NOTE: never chmod /output itself — the grader runs as nobody and /output
+// is a root-owned mount; chmod on it fails EPERM. mkdirSync is a no-op
+// when it already exists, and chmod on the file we own is fine.
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true, mode: 0o755 });
-chmodSync(dirname(OUTPUT_PATH), 0o755);
 writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
 chmodSync(OUTPUT_PATH, 0o644);
